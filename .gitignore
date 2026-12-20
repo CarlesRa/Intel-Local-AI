@@ -1,0 +1,5 @@
+.env
+*.log
+__pycache__/
+models/
+benchmarks/*.json
