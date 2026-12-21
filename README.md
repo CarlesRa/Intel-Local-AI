@@ -31,3 +31,7 @@ It reports host details, Intel PCI devices and associated drivers, DRM and accel
 ## Development status
 
 The CPU inference backend is the first functional inference implementation. GPU and NPU backends, model downloads performed by the project, and Compose orchestration are not implemented. See [docs/cpu-backend.md](docs/cpu-backend.md) for setup and usage.
+
+## License
+
+This project is licensed under the Apache License 2.0. See [LICENSE](LICENSE) for the full license text.
