@@ -1,0 +1,140 @@
+{
+  "timestamp_utc": "2026-12-21T11:33:44Z",
+  "environment": {
+    "model_label": "Gemma-4-E4B-it-Q4_0",
+    "llama_cpp_version": "1.2.0-dev",
+    "llama_cpp_commit": "53e4a1a",
+    "llama_cpp_build_info": "build 1",
+    "llama_cpp_compiler_info": "built with GNU 12.2.0 for Linux x86_64",
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+    "logical_cpu_count": 16,
+    "endpoint": "http://127.0.0.1:8080"
+  },
+  "benchmark_configuration": {
+    "configured_threads": 16,
+    "context_size": 1024,
+    "iterations_requested": 3,
+    "generation_limit_tokens": 128,
+    "prompt": "Explain why reproducible CPU benchmarks should record their environment."
+  },
+  "warm_up": {
+    "requests_requested": 1,
+    "requests_succeeded": 1,
+    "excluded_from_statistics": true,
+    "errors": []
+  },
+  "measured_iterations": [
+    {
+      "iteration": 1,
+      "status": "ok",
+      "error": null,
+      "prompt_tokens": 26,
+      "generated_tokens": 128,
+      "server_prompt_processing_tokens_per_second": 16.626911295428236,
+      "server_generation_tokens_per_second": 5.613385209852649,
+      "server_prompt_processing_duration_ms": 1563.73,
+      "server_generation_duration_ms": 22624.494,
+      "server_cache_tokens": 0,
+      "client_observed_total_request_duration_seconds": 24.193979
+    },
+    {
+      "iteration": 2,
+      "status": "ok",
+      "error": null,
+      "prompt_tokens": 26,
+      "generated_tokens": 128,
+      "server_prompt_processing_tokens_per_second": 54.88091895987994,
+      "server_generation_tokens_per_second": 5.752603879909366,
+      "server_prompt_processing_duration_ms": 473.753,
+      "server_generation_duration_ms": 22076.959,
+      "server_cache_tokens": 0,
+      "client_observed_total_request_duration_seconds": 22.556675
+    },
+    {
+      "iteration": 3,
+      "status": "ok",
+      "error": null,
+      "prompt_tokens": 26,
+      "generated_tokens": 128,
+      "server_prompt_processing_tokens_per_second": 69.79734609014059,
+      "server_generation_tokens_per_second": 5.824197292619595,
+      "server_prompt_processing_duration_ms": 372.507,
+      "server_generation_duration_ms": 21805.58,
+      "server_cache_tokens": 0,
+      "client_observed_total_request_duration_seconds": 22.183749
+    }
+  ],
+  "aggregate_statistics": {
+    "prompt_tokens": {
+      "mean": 26,
+      "median": 26,
+      "standard_deviation": 0,
+      "minimum": 26,
+      "maximum": 26,
+      "samples": 3
+    },
+    "generated_tokens": {
+      "mean": 128,
+      "median": 128,
+      "standard_deviation": 0,
+      "minimum": 128,
+      "maximum": 128,
+      "samples": 3
+    },
+    "server_prompt_processing_tokens_per_second": {
+      "mean": 47.10172544848293,
+      "median": 54.88091895987994,
+      "standard_deviation": 22.392866019196244,
+      "minimum": 16.626911295428236,
+      "maximum": 69.79734609014059,
+      "samples": 3
+    },
+    "server_generation_tokens_per_second": {
+      "mean": 5.7300621274605374,
+      "median": 5.752603879909366,
+      "standard_deviation": 0.08752725865973661,
+      "minimum": 5.613385209852649,
+      "maximum": 5.824197292619595,
+      "samples": 3
+    },
+    "server_prompt_processing_duration_ms": {
+      "mean": 803.3299999999999,
+      "median": 473.753,
+      "standard_deviation": 539.2703762980743,
+      "minimum": 372.507,
+      "maximum": 1563.73,
+      "samples": 3
+    },
+    "server_generation_duration_ms": {
+      "mean": 22169.011,
+      "median": 22076.959,
+      "standard_deviation": 340.5977225183192,
+      "minimum": 21805.58,
+      "maximum": 22624.494,
+      "samples": 3
+    },
+    "server_cache_tokens": {
+      "mean": 0,
+      "median": 0,
+      "standard_deviation": 0,
+      "minimum": 0,
+      "maximum": 0,
+      "samples": 3
+    },
+    "client_observed_total_request_duration_seconds": {
+      "mean": 22.978134333333333,
+      "median": 22.556675,
+      "standard_deviation": 0.8731082943389987,
+      "minimum": 22.183749,
+      "maximum": 24.193979,
+      "samples": 3
+    }
+  },
+  "methodology": {
+    "prompt_cache_requested": false,
+    "prompt_cache_note": "Each request explicitly sets the documented llama.cpp cache_prompt option to false. Server-reported cache token counts are still recorded to expose actual behavior.",
+    "server_metrics": "Prompt/generation token counts, speeds, durations, and cache tokens are reported by llama.cpp.",
+    "client_metrics": "Total request duration is measured by curl and includes client/network overhead.",
+    "limitations": "Time to first token and peak memory are not measured and remain null."
+  }
+}
