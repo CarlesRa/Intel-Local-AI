@@ -1,0 +1,12 @@
+FROM intel/oneapi-toolkit:2026.1.0-devel-ubuntu24.04
+ARG BUILD_JOBS=4
+ARG LLAMA_CPP_RELEASE=v1.2.0
+ARG LLAMA_CPP_COMMIT=7b923e60af99239b876f33c192b736623ab573cf
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates git cmake ninja-build && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+RUN git init llama.cpp && cd llama.cpp && git remote add origin https://github.com/ggml-org/llama.cpp.git && git fetch --depth 1 origin ${LLAMA_CPP_COMMIT} && git checkout --detach FETCH_HEAD
+WORKDIR /src/llama.cpp
+RUN CC=icx CXX=icpx cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DGGML_SYCL=ON -DGGML_SYCL_F16=OFF -DGGML_SYCL_DNN=ON -DLLAMA_BUILD_SERVER=ON -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_TOOLS=ON && cmake --build build --target llama-cli llama-server -j ${BUILD_JOBS}
+RUN install -d /opt/llama/bin /opt/llama/lib && cp build/bin/llama-cli build/bin/llama-server /opt/llama/bin/ && find build -type f \( -name 'libggml*.so*' -o -name 'libllama*.so*' \) -exec cp -a {} /opt/llama/lib/ \; && printf '/opt/llama/lib\n' > /etc/ld.so.conf.d/llama.conf && ldconfig
+ENV PATH=/opt/llama/bin:$PATH SYCL_DEVICE_FILTER=level_zero:gpu
+ENTRYPOINT ["llama-cli"]
