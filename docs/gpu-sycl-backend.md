@@ -1,6 +1,6 @@
 # Experimental Intel GPU SYCL backend
 
-This backend builds llama.cpp at pinned commit `53e4a1a6f88a40e9046d23f43b28e9d6c32b8ee` in Intel's oneAPI 2026.1 development image. It uses `icx`/`icpx`, enables SYCL and oneDNN integration, and provides `llama-cli` and `llama-server`. The CPU backend and shared `models/` store remain independent. Models are never copied into the image.
+This backend builds llama.cpp release `v1.2.0` at pinned commit `7b923e60af99239b876f33c192b736623ab573cf` in Intel's oneAPI 2026.1 development image. It uses `icx`/`icpx`, enables SYCL and oneDNN integration, and provides `llama-cli` and `llama-server`. The CPU backend and shared `models/` store remain independent. Models are never copied into the image.
 
 ## Host requirements
 
@@ -11,19 +11,19 @@ Linux with rootless Podman, Intel GPU kernel/runtime support, `/dev/dri/renderD1
 From repository root, build once:
 
 ```bash
-podman build -f containers/gpu-sycl/Containerfile -t localhost/intel-local-ai/gpu-sycl:2026.1 .
+podman build -f containers/gpu-sycl/Containerfile -t localhost/intel-local-ai/gpu-sycl:1.2.0 .
 ```
 
 Check device discovery:
 
 ```bash
-./scripts/run-gpu-sycl.sh qwen2.5-0.5b-instruct-q4_k_m.gguf --list-devices
+IMAGE_NAME=localhost/intel-local-ai/gpu-sycl:1.2.0 ./scripts/run-gpu-sycl.sh qwen2.5-0.5b-instruct-q4_k_m.gguf --list-devices
 ```
 
 Request all eligible layers on GPU and generate a short response:
 
 ```bash
-./scripts/run-gpu-sycl.sh qwen2.5-0.5b-instruct-q4_k_m.gguf -ngl 99 -p 'Explain local inference in one sentence.' -n 64
+IMAGE_NAME=localhost/intel-local-ai/gpu-sycl:1.2.0 ./scripts/run-gpu-sycl.sh qwen2.5-0.5b-instruct-q4_k_m.gguf -ngl 99 -p 'Explain local inference in one sentence.' -n 64
 ```
 
 Review llama.cpp logs for SYCL device selection and layer buffer/allocation messages showing layers assigned to the GPU. Device visibility alone does not establish offloading; successful SYCL compilation does not establish successful GPU inference. Treat inference as validated only after this model executes and logs confirm GPU layer allocation. The server binary is available in the image for direct Podman invocation when needed.

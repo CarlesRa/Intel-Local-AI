@@ -1,6 +1,7 @@
 FROM intel/oneapi-toolkit:2026.1.0-devel-ubuntu24.04
 ARG BUILD_JOBS=4
-ARG ARG LLAMA_CPP_COMMIT=53e4a1aa6f88a40e9046d23f43b28e9d6c32b8ee
+ARG LLAMA_CPP_RELEASE=v1.2.0
+ARG LLAMA_CPP_COMMIT=7b923e60af99239b876f33c192b736623ab573cf
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates git cmake ninja-build && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
 RUN git init llama.cpp && cd llama.cpp && git remote add origin https://github.com/ggml-org/llama.cpp.git && git fetch --depth 1 origin ${LLAMA_CPP_COMMIT} && git checkout --detach FETCH_HEAD
