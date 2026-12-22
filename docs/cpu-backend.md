@@ -1,5 +1,7 @@
 # CPU inference backend
 
+This backend is the project's implemented and validated CPU path. Project-wide backend status, including GPU and NPU, is summarized in the [architecture](architecture.md).
+
 This backend builds the CPU-only `llama-server` from the official [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) repository. The Containerfile pins release tag `b13504` and disables native host-specific compilation plus CUDA, SYCL, Vulkan, HIP, Metal, OpenCL, CANN, RPC, MUSA, WebGPU, and BLAS. The build uses portable x86-64 compilation with OpenMP. It does not expose host devices or require privileged mode.
 
 ## Prerequisites

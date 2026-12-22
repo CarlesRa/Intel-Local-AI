@@ -1,36 +1,35 @@
 # Intel Local AI
 
-Intel Local AI is an open source project for running and managing local AI inference on Linux systems with Intel hardware, including laptops without a discrete GPU.
+Intel Local AI explores local inference on Linux systems with Intel hardware, including laptops without a discrete GPU. Fedora is the reference platform; the long-term architecture remains distribution-agnostic.
 
-## Goals
+## Project status
 
-- Support CPU, Intel integrated GPU, and Intel NPU as distinct inference backends.
-- Use Podman, with rootless operation as the preferred setup.
-- Keep kernel drivers and firmware on the host while placing inference applications and runtimes in containers.
-- Start with Fedora as a reference platform while keeping the design distribution-independent.
-- Detect real device and runtime availability without changing the host.
+- **CPU:** llama.cpp CPU inference is implemented and validated.
+- **Intel GPU:** llama.cpp SYCL inference is implemented and validated on the reference hardware.
+- **CPU/GPU hybrid:** tested; comprehensive performance evaluation is pending.
+- **Intel NPU:** inference is not yet validated.
+- **GPU server/API:** `llama-server` is compiled, but runtime operation and OpenAI-compatible GPU API integration are not yet validated.
+- **Production readiness:** not established.
+
+CPU, GPU, and NPU are independent backend paths. The project does not claim automatic distribution of inference across these devices. See [architecture](docs/architecture.md), the [CPU backend](docs/cpu-backend.md), and the [GPU SYCL backend](docs/gpu-sycl-backend.md). Reference GPU measurements are recorded in the [GPU validation report](docs/experiments/intel-gpu-validation.md).
 
 ## Architecture
 
-The host provides Linux, kernel drivers, firmware, and GPU/NPU device nodes. Future containers will provide CPU inference, GPU inference through a compatible backend such as SYCL, and NPU inference through a compatible runtime such as OpenVINO. Podman is the container runtime; Compose orchestration is planned for a later phase. See [docs/architecture.md](docs/architecture.md).
-
-## Initial requirements
-
-The hardware doctor requires Bash and a Linux host. Optional system tools are reported when present; no packages, network access, or root privileges are required. Podman, Intel GPU/NPU devices, and runtime tools are optional.
+The host provides the Linux kernel, firmware, drivers, Intel Compute Runtime, Level Zero, and device access. Containers provide backend development tools and inference runtimes. In the validated GPU setup, oneAPI development tools and the SYCL compiler/runtime are in the container; oneAPI is not installed on the host. Rootless Podman with SELinux Enforcing was validated on the reference system. See [architecture](docs/architecture.md) for details.
 
 ## Hardware doctor
 
-Run the read-only diagnostic with:
+The read-only diagnostic requires Bash and Linux:
 
 ```bash
 ./scripts/doctor.sh
 ```
 
-It reports host details, Intel PCI devices and associated drivers, DRM and accelerator device access, available OpenCL/OpenVINO indicators, and Podman status. Missing optional hardware or tools does not make the diagnostic fail. GPU or NPU detection does not guarantee that a compatible inference backend is installed or functional. The script does not install packages, change drivers or settings, or launch containers.
+It reports host details, Intel PCI devices and associated drivers, DRM and accelerator device access, available OpenCL/OpenVINO indicators, and Podman status. Hardware or runtime detection does not establish inference readiness. The script does not install packages, change drivers or settings, or launch containers.
 
-## Development status
+## Orchestration
 
-The CPU inference backend is the first functional inference implementation. GPU and NPU backends, model downloads performed by the project, and Compose orchestration are not implemented. See [docs/cpu-backend.md](docs/cpu-backend.md) for setup and usage.
+Podman is used to run the backends. Compose orchestration is not configured; `compose.yaml` currently defines no services.
 
 ## License
 

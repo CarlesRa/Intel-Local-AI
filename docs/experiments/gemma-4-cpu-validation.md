@@ -1,5 +1,7 @@
 # Experimental Gemma 4 CPU validation
 
+This historical CPU comparison is separate from the later CPU/GPU measurements in the [Intel GPU validation report](intel-gpu-validation.md).
+
 This report records an experimental compatibility and performance comparison for Gemma 4 E4B IT Q4_0 on two llama.cpp CPU runtimes. It does not recommend changing the stable runtime.
 
 ## Test method and configuration

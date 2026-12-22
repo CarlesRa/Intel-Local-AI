@@ -1,8 +1,10 @@
 # Intel integrated GPU inference feasibility
 
+> **Historical report:** The conclusions and proposed proof-of-concept steps below predate the integrated SYCL backend and subsequent hardware validation. They preserve the earlier investigation and are not current setup instructions. See the [current GPU SYCL guide](../gpu-sycl-backend.md) and [GPU validation report](intel-gpu-validation.md).
+
 ## Scope and host findings
 
-This report evaluates a local proof of concept (PoC), not a production GPU backend. The supplied reference-system description identifies an ASUS ExpertBook with Core Ultra 7 255H, Arrow Lake-P graphics (`8086:7dd1`), Fedora 45, kernel `7.3.8-300.fc45.x86_64`, and `i915`.
+This report evaluates a local proof of concept (PoC), not a production GPU backend. The supplied reference-system description identifies an ASUS ExpertBook with an Intel Core Ultra 7 255H CPU platform and Intel integrated graphics, PCI ID `8086:7dd1`, Fedora 45, kernel `7.3.8-300.fc45.x86_64`, and `i915`. The original sandbox observation labeled the graphics device “Arrow Lake-P”; that is retained below as the reported graphics identification, distinct from the CPU platform's Arrow Lake-H designation. This report does not independently establish the graphics architecture name.
 
 ### Execution-context clarification
 
@@ -10,8 +12,6 @@ The earlier inspection was run inside the Codex Desktop execution sandbox, not a
 
 Therefore, the rows below are **sandbox observations**, not fresh host checks. The previously validated host results remain the reference host baseline, but this session cannot independently re-run them. In particular, absent `/dev/dri`, lack of `render` in process groups, SELinux `Disabled`, blank `clinfo`, and Podman runtime-path failure must not be interpreted as host regressions. `getent group render` lists `carlesramos` in the host group database, while the sandbox process supplementary groups are `1000` and `65534`, illustrating credential isolation.
 
-| Check | Sandbox observation | Previously validated host description | Assessment |
-| --- | --- | --- | --- |
 | Check | Sandbox observation | Previously validated host description | Assessment |
 | --- | --- | --- | --- |
 | Branch and tree | `main`; clean before this report update | `main`; clean | Repository state confirmed |
@@ -51,7 +51,7 @@ OpenVINO's current system requirements identify supported Intel GPU families and
 
 ## Recommended PoC
 
-Use **llama.cpp SYCL** in a separate experimental Containerfile, based on the upstream Intel/SYCL build approach. Keep the CPU backend untouched. Before a later PoC, verify prerequisites from the actual host context: actual DRM device nodes, working `i915` render access, membership in `render` (and `video` if the device setup requires it), and a working Level Zero/SYCL stack. The previously validated host baseline reports the device nodes, render membership, enforcing SELinux, rootless Podman, and OpenCL detection; this sandbox cannot refresh those checks. Do not treat installed OpenCL as a substitute for oneAPI SYCL.
+The original recommendation was to use **llama.cpp SYCL** in a separate experimental Containerfile. This recommendation has been superseded by the implementation documented in the [current GPU SYCL guide](../gpu-sycl-backend.md). Before current validation, the report recommended checking DRM access, render permissions, and the Level Zero/SYCL stack. Do not treat installed OpenCL as a substitute for oneAPI SYCL.
 
 Suggested minimal build configuration (verify option names against the selected llama.cpp commit before implementation):
 
