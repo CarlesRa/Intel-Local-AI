@@ -7,15 +7,15 @@ Intel Local AI explores local inference on Linux systems with Intel hardware, in
 - **CPU:** llama.cpp CPU inference is implemented and validated.
 - **Intel GPU:** llama.cpp SYCL inference is implemented and validated on the reference hardware.
 - **CPU/GPU hybrid:** tested; comprehensive performance evaluation is pending.
-- **Intel NPU:** inference is not yet validated.
+- **Intel NPU:** OpenVINO synthetic inference plus MobileNetV2 and ResNet-50 v1.12 ONNX inference are validated experimentally on the reference system; an independent general-purpose NPU backend is not implemented.
 - **GPU server/API:** `llama-server` is compiled, but runtime operation and OpenAI-compatible GPU API integration are not yet validated.
 - **Production readiness:** not established.
 
-CPU, GPU, and NPU are independent backend paths. The project does not claim automatic distribution of inference across these devices. See [architecture](docs/architecture.md), the [CPU backend](docs/cpu-backend.md), and the [GPU SYCL backend](docs/gpu-sycl-backend.md). Reference GPU measurements are recorded in the [GPU validation report](docs/experiments/intel-gpu-validation.md).
+CPU, GPU, and NPU are independent backend paths. The project does not claim automatic distribution of inference across these devices. See [architecture](docs/architecture.md), the [CPU backend](docs/cpu-backend.md), and the [GPU SYCL backend](docs/gpu-sycl-backend.md). Validation evidence is recorded in the [GPU report](docs/experiments/intel-gpu-validation.md) and [NPU report](docs/experiments/intel-npu-validation.md).
 
 ## Architecture
 
-The host provides the Linux kernel, firmware, drivers, Intel Compute Runtime, Level Zero, and device access. Containers provide backend development tools and inference runtimes. In the validated GPU setup, oneAPI development tools and the SYCL compiler/runtime are in the container; oneAPI is not installed on the host. Rootless Podman with SELinux Enforcing was validated on the reference system. See [architecture](docs/architecture.md) for details.
+The host provides the Linux kernel, firmware, drivers, and device access. Containers provide backend development tools and inference runtimes. GPU oneAPI and NPU OpenVINO/user-space components were tested in containers; neither was installed on the host. NPU access temporarily required the SELinux `container_use_devices` boolean, which was restored to off after testing. See [architecture](docs/architecture.md) for details.
 
 ## Hardware doctor
 
