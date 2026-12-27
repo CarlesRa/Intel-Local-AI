@@ -27,7 +27,7 @@ These are individual measurements using the same prompt and generation parameter
 - CPU inference is implemented and validated.
 - Intel GPU SYCL inference is implemented and validated on this reference hardware.
 - CPU/GPU hybrid execution has been tested; comprehensive performance evaluation is pending.
-- Intel NPU inference is not yet validated.
+- Intel NPU OpenVINO validation is documented separately in the [NPU validation report](intel-npu-validation.md); it is an experimental inference path, not part of this llama.cpp GPU backend.
 - `llama-server` is compiled, but runtime operation is not yet validated.
 - OpenAI-compatible GPU API integration is not yet validated.
 - Production readiness has not been established.

@@ -4,7 +4,7 @@ This implemented backend builds llama.cpp release `v1.2.0` at pinned commit `7b9
 
 ## Host and container requirements
 
-The validated reference setup is Fedora Linux 45 on an ASUS ExpertBook B5405CCA with Intel Core Ultra 7 255H (Arrow Lake-H), 30 GiB RAM, Intel integrated graphics, and an Intel NPU whose inference is not yet validated. The host provides kernel, firmware, drivers, Intel Compute Runtime, Level Zero, and `/dev/dri` device access. The container provides oneAPI development tools, SYCL compiler/runtime, and llama.cpp; oneAPI is not installed on the host. Rootless Podman and SELinux Enforcing were validated on this system. This does not establish compatibility with other hardware or distributions.
+The validated reference setup is Fedora Linux 45 on an ASUS ExpertBook B5405CCA with Intel Core Ultra 7 255H (Arrow Lake-H), 30 GiB RAM, Intel integrated graphics, and an Intel NPU experimentally validated with OpenVINO (see the [NPU report](experiments/intel-npu-validation.md)). The host provides kernel, firmware, drivers, Intel Compute Runtime, Level Zero, and `/dev/dri` device access. The container provides oneAPI development tools, SYCL compiler/runtime, and llama.cpp; oneAPI is not installed on the host. Rootless Podman and SELinux Enforcing were validated on this system. This does not establish compatibility with other hardware or distributions.
 
 ## Build and run
 
